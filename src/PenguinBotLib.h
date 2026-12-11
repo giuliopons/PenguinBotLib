@@ -94,6 +94,7 @@ class Penguin {
 
     /* settings */
     void trimServo(char btn);
+    void getTrims(int trims[N_SERVOS]);
 
     /* startup anim */
     void startAnimation();

@@ -26,6 +26,23 @@ Some of the things I've changed:
 * the original `PeguinBot.ino` now is an example file and it has all the original functionalities of the original software
 * added more examples
 * added more sounds
+* added `getTrims()` method to read the servo calibration values
+
+## Servo calibration (trims)
+
+Each servo has a trim: a correction in degrees (-90..90) added to every position, so that the robot stands straight at 90 degrees. Trims are stored in EEPROM, so they survive power off and are shared by every sketch that uses this library.
+
+* `servoInit()` : loads the trims from EEPROM (call it in `setup()`)
+* `trimServo(btn)` : changes one trim by 1 degree, saves it in EEPROM and moves the robot to home position. `btn` is one of `BTN_RR_ADD`, `BTN_RL_ADD`, `BTN_YR_ADD`, `BTN_YL_ADD` (+1) or `BTN_RR_SUB`, `BTN_RL_SUB`, `BTN_YR_SUB`, `BTN_YL_SUB` (-1)
+* `resetTrim()` : sets all trims to 0 in EEPROM (call `servoInit()` again to apply)
+* `getTrims(trims)` : fills an array of 4 ints with the current trims, in this order: RR (right foot), RL (left foot), YR (right leg), YL (left leg)
+
+```cpp
+robot.servoInit();
+int trims[N_SERVOS];
+robot.getTrims(trims);
+Serial.println(trims[3]);   // left leg trim
+```
 
 ## Library files:
 
@@ -44,7 +61,8 @@ Some of the things I've changed:
 * `Walkround.ino` : walk around if there are no obstacles
 * `PenguinBot.ino`: refactor of the original code with all functionalities
 * `WithoutLibs.ino` : an example of accessing servos and sensors without using libs
-* `SkyRobot.ino` : a shy robot that tries to avoid you
+* `ShyRobot.ino` : a shy robot that tries to avoid you
+* `ServoCalibrator.ino` : calibrate the servos (trims) from the Serial Monitor
 
 ## Mp3 files note:
 

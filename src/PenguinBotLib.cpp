@@ -170,7 +170,21 @@ void Penguin::servoInit()
 }
 
 /**
- * Update trim servo from button pressed in the application 
+ * Get the current trim values (degrees, -90..90) of the 4 servos.
+ * Fills the array in the same order as the servos:
+ *   trims[0] = RR (right foot), trims[1] = RL (left foot),
+ *   trims[2] = YR (right leg),  trims[3] = YL (left leg)
+ * Call servoInit() first, to load the values stored in EEPROM.
+ */
+void Penguin::getTrims(int trims[N_SERVOS]) {
+    trims[0] = trim_rr;
+    trims[1] = trim_rl;
+    trims[2] = trim_yr;
+    trims[3] = trim_yl;
+}
+
+/**
+ * Update trim servo from button pressed in the application
  */
 void Penguin::trimServo(char btn) {
 
