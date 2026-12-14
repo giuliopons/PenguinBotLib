@@ -79,5 +79,5 @@ Serial.println(trims[3]);   // left leg trim
 * `HookDelay.ino` : run a background function (blinking lights) while the robot moves
 ## Mp3 files note:
 
-The first 7 files are the original mp3 files from Elegoo Kit. The other mp3 come around from the web from r2d2 library (https://www.101soundboards.com/) and some other sound effects from free libraries.
+The first 7 files are the original mp3 files from Elegoo Kit. The other mp3 come around from the web from r2d2 library (https://www.101soundboards.com/) and some other sound effects from free libraries. Files 35-50 are voice samples (wav).
 
