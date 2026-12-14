@@ -18,7 +18,8 @@ Penguin::Penguin() {
 }
 
 /**
- *   hook for external function called during movements through "delays"
+ *   hook for external function called during movements: it runs inside "delays",
+ *   "moveNServos" and "oscillate", so it is called continuously while the robot moves
  */
 void Penguin::setDelayHook(DelayHookFn fn) {
     delayHook = fn;
@@ -336,6 +337,7 @@ bool Penguin::moveNServos(int time, int newPosition[])
                 iteration++;
                 oneTime++;
             }
+            if (delayHook) delayHook();   // <-- hook
             if (serial_flag)
                 return true;
         }
@@ -367,6 +369,7 @@ bool Penguin::oscillate(int A[N_SERVOS], int O[N_SERVOS], int T, double phase_di
         {
             servo[i].refresh();
         }
+        if (delayHook) delayHook();   // <-- hook
         if (serial_flag)
         {
             return true;

@@ -27,6 +27,19 @@ Some of the things I've changed:
 * added more examples
 * added more sounds
 * added `getTrims()` method to read the servo calibration values
+* added `setDelayHook()` to run your own code in background while the robot moves
+
+## Background tasks during movements (delay hook)
+
+With `setDelayHook(fn)` you can register a function that the library calls continuously while the robot is moving: inside `delays()`, `moveNServos()` and `oscillate()`, so during every movement. Use it for background effects, for example blinking lights, without stopping the robot. Keep the function short and non-blocking (use `millis()`, not `delay()`).
+
+```cpp
+void lightsTask() {
+  digitalWrite(2, (millis() / 200) % 2);
+}
+
+robot.setDelayHook(lightsTask);
+```
 
 ## Servo calibration (trims)
 
@@ -63,7 +76,7 @@ Serial.println(trims[3]);   // left leg trim
 * `WithoutLibs.ino` : an example of accessing servos and sensors without using libs
 * `ShyRobot.ino` : a shy robot that tries to avoid you
 * `ServoCalibrator.ino` : calibrate the servos (trims) from the Serial Monitor
-
+* `HookDelay.ino` : run a background function (blinking lights) while the robot moves
 ## Mp3 files note:
 
 The first 7 files are the original mp3 files from Elegoo Kit. The other mp3 come around from the web from r2d2 library (https://www.101soundboards.com/) and some other sound effects from free libraries.
