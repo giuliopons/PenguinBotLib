@@ -258,18 +258,21 @@ bool Penguin::walk(int steps, int dir, int T = -1)
     
     if (T == -1) T = t * 3;
 
+    // the second half of the step (moves 4-6) mirrors the first half (moves 1-3):
+    // right and left are swapped and the angles have the opposite sign, so the
+    // walk is symmetric. If you change a move, change its mirror too.
     int move1[] = {90, 90 + 35, 90 + 15, 90 + 15};
-    int move2[] = {90 + 25, 90 + 30, 90 + 15, 90 + 15};
+    int move2[] = {90 + 28, 90 + 35, 90 + 15, 90 + 15};
     int move3[] = {90 + 20, 90 + 20, 90 - 15, 90 - 15};
     int move4[] = {90 - 35, 90, 90 - 15, 90 - 15};
-    int move5[] = {90 - 40, 90 - 30, 90 - 15, 90 - 15};
+    int move5[] = {90 - 35, 90 - 28, 90 - 15, 90 - 15};
     int move6[] = {90 - 20, 90 - 20, 90 + 15, 90 + 15};
 
     int move21[] = {90, 90 + 35, 90 - 15, 90 - 15};
-    int move22[] = {90 + 25, 90 + 30, 90 - 15, 90 - 15};
+    int move22[] = {90 + 28, 90 + 35, 90 - 15, 90 - 15};
     int move23[] = {90 + 20, 90 + 20, 90 + 15, 90 + 15};
     int move24[] = {90 - 35, 90, 90 + 15, 90 + 15};
-    int move25[] = {90 - 40, 90 - 30, 90 + 15, 90 + 15};
+    int move25[] = {90 - 35, 90 - 28, 90 + 15, 90 + 15};
     int move26[] = {90 - 20, 90 - 20, 90 - 15, 90 - 15};
 
     if (dir == 1) //Walking forward
@@ -277,13 +280,13 @@ bool Penguin::walk(int steps, int dir, int T = -1)
         for (int i = 0; i < steps; i++)
             if (
                 moveNServos(T * 0.2, move1) ||
-                delays(t / 10) ||
+                delays(t / 4) ||
                 moveNServos(T * 0.2, move2) ||
-                delays(t / 10) ||
+                delays(t / 5) ||
                 moveNServos(T * 0.2, move3) ||
                 delays(t / 5) ||
                 moveNServos(T * 0.2, move4) ||
-                delays(t / 2) ||
+                delays(t / 4) ||
                 moveNServos(T * 0.2, move5) ||
                 delays(t / 5) ||
                 moveNServos(T * 0.2, move6) ||
@@ -295,16 +298,17 @@ bool Penguin::walk(int steps, int dir, int T = -1)
         for (int i = 0; i < steps; i++)
             if (
                 moveNServos(T * 0.2, move21) ||
-                delays(t / 10) ||
+                delays(t / 4) ||
                 moveNServos(T * 0.2, move22) ||
-                delays(t / 10) ||
-                moveNServos(T * 0.2, move23) ||
                 delays(t / 5) ||
+                moveNServos(T * 0.2, move23) ||
+                delays(t / 10) ||
                 moveNServos(T * 0.2, move24) ||
-                delays(t / 2) ||
+                delays(t / 4) ||
                 moveNServos(T * 0.2, move25) ||
                 delays(t / 5) ||
-                moveNServos(T * 0.2, move26))
+                moveNServos(T * 0.2, move26) ||
+                delays(t / 10))
                 return true;
     }
 
