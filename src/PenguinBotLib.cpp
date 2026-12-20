@@ -244,6 +244,36 @@ void Penguin::setTimeUnit(int t) {
 }
 
 /**
+ * Correct the direction when the robot does not walk straight: positive values
+ * steer to the right, negative values to the left, 0 is no correction.
+ * It changes how much the left leg rotates in walk (forward), frontyard and run.
+ * Use small values, also with decimals: 0.5 is 1 degree every two steps.
+ * It is not saved: call it in setup().
+ */
+void Penguin::setSteering(float degrees) {
+    steering = constrain(degrees, -8, 8);
+    steeringRest = 0;
+}
+
+/**
+ * get direction correction
+ */
+float Penguin::getSteering() {
+    return steering;
+}
+
+/**
+ * Correction for the next step. Servos move by whole degrees, so the
+ * decimals are kept and added to the following steps.
+ */
+int Penguin::nextSteering() {
+    steeringRest += steering;
+    int degrees = round(steeringRest);
+    steeringRest -= degrees;
+    return degrees;
+}
+
+/**
  * Get time unit
  */
 int Penguin::getTimeUnit() {
@@ -278,6 +308,12 @@ bool Penguin::walk(int steps, int dir, int T = -1)
     if (dir == 1) //Walking forward
     {
         for (int i = 0; i < steps; i++)
+        {
+            // left leg rotation, changed by setSteering() to correct the direction
+            int left = 15 - nextSteering();
+            move1[3] = move2[3] = move6[3] = 90 + left;
+            move3[3] = move4[3] = move5[3] = 90 - left;
+
             if (
                 moveNServos(T * 0.2, move1) ||
                 delays(t / 4) ||
@@ -292,6 +328,7 @@ bool Penguin::walk(int steps, int dir, int T = -1)
                 moveNServos(T * 0.2, move6) ||
                 delays(t / 5))
                 return true;
+        }
     }
     else //Walking backward
     {
@@ -626,8 +663,11 @@ bool Penguin::run(int steps, int T = -1)
     double phase_diff[4] = {DEG2RAD(0), DEG2RAD(0), DEG2RAD(90), DEG2RAD(90)};
 
     for (int i = 0; i < steps; i++)
+    {
+        A[3] = 10 - nextSteering();   // left leg, see setSteering()
         if (oscillate(A, O, T, phase_diff))
             return true;
+    }
     return false;
 }
 
@@ -659,8 +699,11 @@ bool Penguin::frontyard(int steps, int T = -1)
     double phase_diff[4] = {DEG2RAD(0), DEG2RAD(0), DEG2RAD(90), DEG2RAD(90)};
 
     for (int i = 0; i < steps; i++)
+    {
+        A[3] = 30 - nextSteering();   // left leg, see setSteering()
         if (oscillate(A, O, T, phase_diff))
             return true;
+    }
     return false;
 }
 

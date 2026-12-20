@@ -50,6 +50,8 @@ class Penguin {
 
     void setTimeUnit(int t);
     int getTimeUnit();
+    void setSteering(float degrees);
+    float getSteering();
 
     /* movement methods */
     bool walk(int steps, int dir, int T = -1);
@@ -157,6 +159,10 @@ class Penguin {
     unsigned long voltageMeasureTime;
 
     DelayHookFn delayHook = nullptr;
+
+    float steering = 0;             // direction correction, see setSteering()
+    float steeringRest = 0;         // fraction of degree not applied yet
+    int nextSteering();
   
 };
 
