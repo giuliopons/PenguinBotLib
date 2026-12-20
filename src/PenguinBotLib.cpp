@@ -803,7 +803,7 @@ bool Penguin::legRaise(int dir, int T=-1)
 /**
  * leg raise variation 1
  */
-bool Penguin::legRaise1(int T, int dir)
+bool Penguin::legRaise1(int dir, int T=-1)
 {
     if(T==-1) T = t;
     if (dir)
