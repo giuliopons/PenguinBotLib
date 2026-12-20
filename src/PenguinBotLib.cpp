@@ -642,6 +642,23 @@ bool Penguin::backyard(int steps, int T = -1)
             return true;
     return false;
 }
+/**
+ * frontyard movement: smooth forward walk (backyard with legs in opposite phase)
+ */
+bool Penguin::frontyard(int steps, int T = -1)
+{
+    if (T==-1) T = t * 4;
+    // the foot on the ground tilts a lot (25), so the body leans on it and the other
+    // foot lifts; the lifted foot tilts a bit more (31), like walk() does
+    int A[4] = {28, 28, 30, 30};
+    int O[4] = {-3, 3, 0, 0};
+    double phase_diff[4] = {DEG2RAD(0), DEG2RAD(0), DEG2RAD(90), DEG2RAD(90)};
+
+    for (int i = 0; i < steps; i++)
+        if (oscillate(A, O, T, phase_diff))
+            return true;
+    return false;
+}
 
 /**
  * going up movement

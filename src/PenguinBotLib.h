@@ -71,6 +71,7 @@ class Penguin {
     bool flapping(int steps, int T = -1);
     bool run(int steps, int T = -1);
     bool backyard(int steps, int T = -1);
+    bool frontyard(int steps, int T = -1);
     bool goingUp(int T = -1);
     bool drunk(int T = -1);
     bool noGravity(int T =-1);
