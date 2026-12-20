@@ -38,12 +38,12 @@ void goToHome(int T = 200);
 void setup()
 {
   Serial.begin(9600);
-  delay(1000);
 
   bob.servoInit();      // read the trim values saved in EEPROM
-  goToHome();           // move all servos to 90 degrees, then switch them off
   bob.getTrims(trims);
-
+  
+  delay(1000);
+  goToHome(1000);           // move all servos to 90 degrees, then switch them off
   printTrims();
 }
 
