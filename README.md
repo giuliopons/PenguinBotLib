@@ -1,6 +1,6 @@
 # PenguinBotLib remake
 
-![image](https://github.com/giuliopons/PenguinBot/assets/1871627/f9962769-78e2-47cd-b678-49f4350c4cf7)
+<img width="983" height="604" alt="image" src="https://github.com/user-attachments/assets/d41a0d6f-004e-40a1-bdab-3d5cbbea474e" />
 
 ### Disclaimer
 Hi. This library is for educational purposes.
