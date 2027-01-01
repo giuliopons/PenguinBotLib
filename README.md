@@ -28,6 +28,7 @@ Some of the things I've changed:
 * added more sounds
 * added `getTrims()` method to read the servo calibration values
 * added `setDelayHook()` to run your own code in background while the robot moves
+* added `setSteering()` to correct the direction when the robot does not walk straight
 
 ## Background tasks during movements (delay hook)
 
@@ -57,6 +58,14 @@ robot.getTrims(trims);
 Serial.println(trims[3]);   // left leg trim
 ```
 
+## Direction correction (steering)
+
+If the robot is calibrated but it still drifts to one side, use `setSteering(degrees)` in `setup()`: positive values steer to the right, negative values to the left. Start with small values, for example `0.5`; decimals are allowed. It works with `walk()` (forward only), `frontyard()` and `run()`. It is not saved in EEPROM, because every robot needs its own value.
+
+```cpp
+robot.setSteering(-0.5);   // it drifts to the right, so steer to the left
+```
+
 ## Library files:
 
 * `Penguin` (.h, .cpp) : main library to access the basic movements of the robot and the sensors
@@ -72,6 +81,7 @@ Serial.println(trims[3]);   // left leg trim
 * `ObstacleMode.ino` : avoid an obstacle
 * `ObstacleModeWithSounds.ino` : avoid an obstacle
 * `Walkround.ino` : walk around if there are no obstacles
+* `FreeRun.ino` : explore the room: smooth walk, obstacle avoidance, funny moves with sounds and low battery alert
 * `PenguinBot.ino`: refactor of the original code with all functionalities
 * `WithoutLibs.ino` : an example of accessing servos and sensors without using libs
 * `ShyRobot.ino` : a shy robot that tries to avoid you
